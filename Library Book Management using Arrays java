@@ -1,0 +1,55 @@
+import java.util.Scanner;
+
+public class Library {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String[] books = new String[100];
+        int count = 0;
+
+        while (true) {
+            System.out.println("\n--- Library Menu ---");
+            System.out.println("1. Add Book");
+            System.out.println("2. View Books");
+            System.out.println("3. Search Book");
+            System.out.println("4. Exit");
+            System.out.print("Choose option: ");
+            int choice = sc.nextInt();
+            sc.nextLine(); // clear buffer
+
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter book name: ");
+                    String book = sc.nextLine();
+                    books[count++] = book;
+                    System.out.println("Book added.");
+                    break;
+                case 2:
+                    System.out.println("Books in Library:");
+                    for (int i = 0; i < count; i++) {
+                        System.out.println((i + 1) + ". " + books[i]);
+                    }
+                    break;
+                case 3:
+                    System.out.print("Enter book name to search: ");
+                    String search = sc.nextLine();
+                    boolean found = false;
+                    for (int i = 0; i < count; i++) {
+                        if (books[i].equalsIgnoreCase(search)) {
+                            System.out.println("Book found at position " + (i + 1));
+                            found = true;
+                            break;
+                        }
+                    }
+                    if (!found) {
+                        System.out.println("Book not found.");
+                    }
+                    break;
+                case 4:
+                    System.out.println("Goodbye!");
+                    return;
+                default:
+                    System.out.println("Invalid option.");
+            }
+        }
+    }
+}
